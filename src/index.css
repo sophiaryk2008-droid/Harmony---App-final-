@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* Two-column "split-screen" layout (~42% / ~58%): any landscape screen (phones included)
+   or any screen >= md (48rem / 768px). Portrait screens narrower than 768px stack in ONE column. */
+@custom-variant split (@media (min-width: 32.5rem) and (orientation: landscape), (min-width: 48rem));
+
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --subtle: #f4f4f2;
+  --line: #e8e7e4;
+  --fg: #1f1f1e;
+  --muted: #7a7973;
+  --accent: #4f5bd5;
+  --accent-soft: #eceefc;
+  --accent-fg: #ffffff;
+  --danger: #d6336c;
+  --warn: #d9822b;
+  --ok: #2f9e6b;
+}
+
+.dark {
+  --bg: #0e0e10;
+  --surface: #151517;
+  --subtle: #1d1d20;
+  --line: #2a2a2e;
+  --fg: #ececee;
+  --muted: #8f8f96;
+  --accent: #8a95f0;
+  --accent-soft: #1f2238;
+  --accent-fg: #0e0e10;
+  --danger: #ff6b8b;
+  --warn: #f2a65a;
+  --ok: #55c595;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-ok: var(--ok);
+  --font-sans: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html, body, #root {
+  @apply w-full max-w-full overflow-x-hidden box-border;
+}
+html { height: 100%; }
+body { min-height: 100%; }
+#root {
+  min-height: 100dvh;
+  /* Android / iOS safe-area insets (notch, gesture bar, rounded corners) */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* Portrait: the fixed bottom tab bar handles the bottom inset itself. */
+*, *::before, *::after { box-sizing: border-box; }
+@media (min-width: 32.5rem) and (orientation: landscape), (min-width: 48rem) {
+  /* Split layout: lock the app to the viewport; columns scroll independently inside. */
+  #root { height: 100dvh; min-height: 0; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); }
+}
+body {
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: -0.005em;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+button { touch-action: manipulation; }
+img, video, canvas { max-width: 100%; }
+textarea, input, select { max-width: 100%; min-width: 0; }
+::selection { background: var(--accent-soft); }
+select, input, textarea { color: var(--fg); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .25s ease both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .8s linear infinite; }

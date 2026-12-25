@@ -1,0 +1,20 @@
+{
+  "identifier": "default",
+  "description": "Основные разрешения: диалог сохранения и запись PDF",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "fs:default",
+    "fs:allow-write-file",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$DOWNLOAD" },
+        { "path": "$DOWNLOAD/**" },
+        { "path": "$DOCUMENT" },
+        { "path": "$DOCUMENT/**" }
+      ]
+    }
+  ]
+}
